@@ -1,0 +1,23 @@
+import { Hero } from "@/components/sections/Hero";
+import { HowItWorks } from "@/components/sections/HowItWorks";
+import { EditorShowcase } from "@/components/sections/EditorShowcase";
+import { Benefits } from "@/components/sections/Benefits";
+import { TestimonialsSection } from "@/components/sections/Testimonials";
+import { Pricing } from "@/components/sections/Pricing";
+import { FAQ } from "@/components/sections/FAQ";
+import { CTA } from "@/components/sections/CTA";
+
+export default function Home() {
+  return (
+    <div className="flex flex-col w-full overflow-hidden">
+      <Hero />
+      <HowItWorks />
+      <EditorShowcase />
+      <Benefits />
+      <TestimonialsSection />
+      <Pricing />
+      <FAQ />
+      <CTA />
+    </div>
+  );
+}

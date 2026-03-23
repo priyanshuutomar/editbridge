@@ -1,0 +1,66 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String?
+  role      String   @default("CLIENT") // ADMIN, CLIENT, EDITOR
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model EditorApplication {
+  id          String   @id @default(cuid())
+  name        String
+  email       String
+  phone       String?
+  location    String
+  niche       String
+  tools       String   // comma separated values
+  rate        String
+  portfolio   String
+  masterpiece String
+  status      String   @default("PENDING") // PENDING, APPROVED, REJECTED
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model ProjectBrief {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  brand     String?
+  links     String?
+  niche     String
+  brief     String
+  budget    String
+  speed     String
+  ongoing   Boolean  @default(false)
+  status    String   @default("PENDING") // PENDING, MATCHED, IN_PROGRESS, IN_REVIEW, COMPLETED
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Assignment {
+  id        String   @id @default(cuid())
+  projectId String
+  editorId  String
+  status    String   @default("ACTIVE")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Payment {
+  id        String   @id @default(cuid())
+  projectId String
+  amount    Float
+  status    String   @default("PENDING") // PENDING, HELD_IN_ESCROW, RELEASED
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
